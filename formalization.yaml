@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: v0.4
+project:
+  name: Algebraic, companion-matrix, and cyclotomic obstructions to integer cycles of (p, q)-Collatz maps
+  description: |-
+    For generalized (p, q)-Collatz maps and the classical 3x + 1 map, this formalization proves 15 algebraic, matrix-theoretic, and cyclotomic obstructions to integer cycles in structured parity-word families without using Baker's theory of linear forms in logarithms or finite computational cutoffs. Exact hypotheses, ranges, and scope limitations are stated in Challenge.lean and the README.
+
+    Stern-Brocot rigidity and Christoffel cycles. For coprime p >= 2, q >= 1 and balanced (Christoffel) words a_j = floor((j + 1)k/o) - floor(jk/o), the cycle numerator B_0(p, q, o, k) = sum_{r=0}^{o-1} q^{o - 1 - r} p^{floor(rk/o)} satisfies a mediant recurrence and exact 2 x 2 determinant identity on every Farey edge k_2 o_1 - k_1 o_2 = 1, yielding gcd(p^k - q^o, B_0(p, q, o, k)) | (p - 1) for all primitive (o, k) with q^o < p^k. Consequently (reproving by a different route the positive-integer case of Knight's 2026 theorem for 3x + 1), for p = 2 and any odd q >= 3, no positive integer Christoffel (2, q)-Collatz cycle with o >= 2 odd steps exists when gcd(o, k) = 1 and k >= 1 (with no parity restriction on o); for 3x + 1 without coprimality, only the trivial cycle x_i = 1 (k = 2o) occurs; and among all signed primitive integer Christoffel 3x + 1 cycles, |2^k - 3^o| | B_0(2, 3, o, k) holds if and only if (o, k) in {(1, 2), (1, 1), (2, 3)}.
+
+    Companion-matrix defect determinants and bounded-block swap exclusions. Letting C(o, p) be the companion matrix of X^o - p, for any prefix-sum defect vector delta : Fin o -> N perturbing a Christoffel word, gcd(p^k - q^o, B_0(delta)) divides det((p - 1)I + (C(o, p) - I) sum_r (p^{delta_r} - 1) C(o, p)^{o - 1 - (rk) mod o}). Diagonal equilibration by diag(1, p^{1/o}, ..., p^{(o-1)/o}) and Hadamard's inequality bound |det(sum c_j C(o, p)^j)|^2 <= (sum c_j^2 p^{2j/o})^o, while reduction modulo 2 shows nonvanishing for p = 2 whenever c_0 is odd. Together these yield explicit upper bounds on (2^k - 3^o)^2 and non-existence in the non-minimal-k regime 2 q^o <= 2^k for two-block positive defects, single-block negative defects, and general B-block binary defects under an explicit degree-and-block-count inequality.
+
+    Cyclotomic prime-power m-circuits and equal-valley 2-circuits. For coprime 2 <= p_0 < q_0 and any prime power m = p^a (a >= 1, d = (p - 1)p^{a-1}), a companion-matrix divisibility and Hadamard argument rules out general (p_0, q_0)-Collatz m-circuits with varying valley lengths rv and jump excesses sv whenever rv_j + sv_{j-1} is not p^{a-1}-periodic and the cumulative spreads (E_r, E_s) satisfy (4d)^d q_0^{2d E_r} p_0^{2d E_s} <= p_0^{2d r'}. For equal-valley 2-circuits, exact gcd divisibility rules out all even-k circuits for coprime 2 <= p < q < p^2 and all non-minimal-k circuits (2^k >= 2 * 3^{2r}) for 3x + 1, and yields the lower bound 16^r < 3 * 9^r * x_0 (sharpened to 4^r < 6 x_0 when s_1 = s_0 + 1) on the minimum element x_0.
+  authors:
+  - Tristan Hearn
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tristan Hearn
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude (Anthropic)
+    - Gemini (Google)
+    framework: Claude Code, Antigravity
+  - method: manual
+    notes: Human-directed mathematical formulation, theorem selection, scope audit, and review; Lean 4 proofs drafted and iterated with coding-agent assistance.
+review:
+  status: author-verified
+  notes: Author-reviewed statements and proofs; mechanically verified with lake build (zero warnings) and lake comparator under Lean's standard axioms (propext, Quot.sound, Classical.choice).
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  msc2020:
+  - "11B83"
+  - "11A05"
+  - "15A15"
+sources:
+- title: A theorem on the Syracuse problem
+  type: paper
+  relationship: background
+  authors:
+  - Ray P. Steiner
+  note: Proc. 7th Manitoba Conf. on Numerical Mathematics (1977), Congressus Numerantium 20, Utilitas Mathematica (1978), 553-559. Early non-existence theorem for nontrivial 1-circuits of the 3x + 1 map using linear forms in logarithms.
+- title: The 3x + 1 problem and its generalizations
+  type: paper
+  relationship: background
+  authors:
+  - Jeffrey C. Lagarias
+  id: 10.1080/00029890.1985.11971528
+  note: Amer. Math. Monthly 92(1) (1985), 3-23. Standard survey of the 3x + 1 problem, cycle equations, and generalizations.
+- title: "The 3x + 1 problem: new lower bounds on nontrivial cycle lengths"
+  type: paper
+  relationship: background
+  authors:
+  - Shalom Eliahou
+  id: 10.1016/0012-365X(93)90052-U
+  note: Discrete Math. 118 (1993), 45-56. Lower bounds on nontrivial 3x + 1 cycle lengths from the cycle equation and Diophantine approximation.
+- title: Theoretical and computational bounds for m-cycles of the 3n + 1 problem
+  type: paper
+  relationship: background
+  authors:
+  - John Simons
+  - Benne de Weger
+  id: 10.4064/aa117-1-3
+  note: Acta Arith. 117(1) (2005), 51-70. Rules out all nontrivial 3x + 1 m-cycles for m <= 68 via linear forms in logarithms and Diophantine computation; background for the m-circuit framework. By contrast, collatz_no_prime_pow_pq_general_m_circuit applies to arbitrary prime powers m = p^a but requires non-p^{a-1}-periodicity and the explicit cumulative-spread polytope bound.
+- title: There are no Collatz m-cycles with m <= 91
+  type: paper
+  relationship: background
+  authors:
+  - Christian Hercher
+  id: arXiv:2201.00406
+  note: J. Integer Seq. 26 (2023), Art. 23.3.5. Extends the unconditional m-cycle exclusion for 3x + 1 to m <= 91 using Baker-type bounds and computation.
+- title: Christoffel words as extremal structures in Collatz dynamics
+  type: paper
+  relationship: background
+  authors:
+  - Carlos Fernández
+  - Santiago Ibáñez
+  id: arXiv:2607.24844
+  note: Background motivation for studying Christoffel (balanced) parity words in Collatz cycle equations.
+- title: Collatz high cycles do not exist
+  type: paper
+  relationship: adapts
+  authors:
+  - Kevin Knight
+  id: 10.1016/j.disc.2025.114812
+  note: Discrete Math. 349(3) (2026), 114812. Parametrizes the high rational 3x + 1 cycles of given length and odd density by upper Christoffel words and proves that none of them is integral. collatz_no_nontrivial_integer_christoffel_cycle adapts this result. Its 3x + 1 part reproves, by a different route (the Stern-Brocot determinant identity and gcd rigidity), that no nontrivial positive integer 3x + 1 cycle has a Christoffel word, the fixed point 1 being the only positive one. Its (2, q) part extends the exclusion to every odd q >= 3. The (p, q) gcd rigidity, the signed classification (which retains the integral cycles -1 and -5 -> -7), the companion-matrix results and the cyclotomic and 2-circuit results were developed in this repository and are not known to have appeared before.
+- title: Optimal bounds for the length of rational Collatz cycles
+  type: paper
+  relationship: background
+  authors:
+  - Lorenz Halbeisen
+  - Norbert Hungerbühler
+  id: 10.4064/aa-78-3-227-239
+  note: Acta Arith. 78(3) (1997), 227-239. Shows that balanced parity words are extremal for the minimum element of a rational Collatz cycle; background for the Christoffel family of Section 1.
+- title: On the nonexistence of 2-cycles for the 3x+1 problem
+  type: paper
+  relationship: background
+  authors:
+  - John L. Simons
+  id: 10.1090/S0025-5718-04-01728-4
+  note: Math. Comp. 74 (2005), 1565-1572. Excludes every nontrivial 3x + 1 2-cycle using linear forms in logarithms and computation. For 3x + 1 this subsumes the equal-valley 2-circuit exclusions here, which are proved without that input and, for the even-k case, for all coprime 2 <= p < q < p^2.
+- title: On the (non-)existence of m-cycles for generalized Syracuse sequences
+  type: paper
+  relationship: background
+  authors:
+  - John L. Simons
+  id: 10.4064/aa131-3-2
+  note: Acta Arith. 131(3) (2008), 217-254. Extends the Simons-de Weger m-cycle method, with linear forms in logarithms, to generalized Syracuse problems including the px + 1 and px + q maps, for bounded m. The (p, q) statements here are Baker-free and uniform in m within their structured families.
+- title: Improved verification limit for the convergence of the Collatz conjecture
+  type: paper
+  relationship: background
+  authors:
+  - David Barina
+  id: 10.1007/s11227-025-07337-0
+  note: J. Supercomput. 81 (2025). Verifies 3x + 1 convergence for all starting values below 2^71. With the elementary minimum-element bound this already excludes 3x + 1 cycles with 2 * 3^o <= 2^k for o below about 5 * 10^21; the non-minimal-k exclusions here hold for every o without computation.

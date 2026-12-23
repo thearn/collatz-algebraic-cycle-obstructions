@@ -1,0 +1,14 @@
+name = "collatz_algebraic_cycle_obstructions"
+version = "0.1.0"
+defaultTargets = ["CollatzAlgebraicCycleObstructions"]
+
+[leanOptions]
+relaxedAutoImplicit = false
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "main"
+
+[[lean_lib]]
+name = "CollatzAlgebraicCycleObstructions"

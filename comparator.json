@@ -1,0 +1,26 @@
+{
+  "challenge_module": "CollatzAlgebraicCycleObstructions.Challenge",
+  "solution_module": "CollatzAlgebraicCycleObstructions.Solution",
+  "theorem_names": [
+    "CollatzAlgebraicCycleObstructions.collatz_christoffel_stern_brocot_determinant",
+    "CollatzAlgebraicCycleObstructions.collatz_christoffel_universal_gcd_rigidity",
+    "CollatzAlgebraicCycleObstructions.collatz_no_nontrivial_integer_christoffel_cycle",
+    "CollatzAlgebraicCycleObstructions.collatz_complete_signed_christoffel_3x1_classification",
+    "CollatzAlgebraicCycleObstructions.collatz_companion_defect_det_dvd",
+    "CollatzAlgebraicCycleObstructions.collatz_companion_circulant_equilibrated_hadamard",
+    "CollatzAlgebraicCycleObstructions.collatz_mod2_defect_det_nonvanishing",
+    "CollatzAlgebraicCycleObstructions.collatz_two_block_linear_swap_exclusion",
+    "CollatzAlgebraicCycleObstructions.collatz_negative_defect_linear_swap_exclusion",
+    "CollatzAlgebraicCycleObstructions.collatz_universal_b_block_linear_swap_exclusion",
+    "CollatzAlgebraicCycleObstructions.collatz_no_prime_pow_pq_general_m_circuit",
+    "CollatzAlgebraicCycleObstructions.collatz_equal_valley_two_circuit_divisibility",
+    "CollatzAlgebraicCycleObstructions.collatz_general_pq_no_even_k_equal_valley_two_circuit",
+    "CollatzAlgebraicCycleObstructions.collatz_no_nonminimal_k_equal_valley_two_circuit",
+    "CollatzAlgebraicCycleObstructions.collatz_equal_valley_two_circuit_exp_xmin_lower_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
