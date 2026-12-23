@@ -8,7 +8,7 @@ relaxedAutoImplicit = false
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
-rev = "main"
+rev = "main-2026-12-22"
 
 [[lean_lib]]
 name = "CollatzAlgebraicCycleObstructions"
