@@ -1,5 +1,7 @@
 # collatz-algebraic-cycle-obstructions
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-24-000113.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000113)
+
 A Lean 4 formalization of 15 algebraic, companion-matrix, and cyclotomic obstructions to integer cycles of classical `3x + 1` and generalized `(p, q)`-Collatz maps, proved without Baker's theory of linear forms in logarithms or finite computational cutoffs.
 
 Throughout, for coprime integers `p ≥ 2` and `q ≥ 1`, an odd-step cycle of length `o ≥ 1` and total `p`-adic valuation `k ≥ 1` with exponent word `a : Fin o → ℕ` (`∑ a_i = k`) satisfies the cycle equation `(p^k - q^o) x_0 = B_0(a)`, where `B_0(a) = ∑_{r=0}^{o-1} q^{o - 1 - r} p^{A_r}` and `A_r = ∑_{j < r} a_j`.
